@@ -1,4 +1,4 @@
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { List, Searchbar, SegmentedButtons, Snackbar } from 'react-native-paper';
@@ -31,6 +31,7 @@ export default function AddToTripScreen() {
   const itemRows = Object.values(items)
     .filter((i) => matches(i.name))
     .sort((a, b) => a.name.localeCompare(b.name));
+  const exact = itemRows.some((i) => i.name.toLowerCase() === q);
   const groupRows = groupTree(lib).filter(({ group }) => matches(group.name));
 
   return (
@@ -47,9 +48,18 @@ export default function AddToTripScreen() {
           ]}
         />
       </View>
-      {q.length > 0 && (
+      {!exact && (
+        <List.Item
+          title={q ? `New item “${query.trim()}”` : 'New item'}
+          description="Saved to your library and added to this trip"
+          left={(props) => <List.Icon {...props} icon="plus-box-outline" />}
+          onPress={() => router.push({ pathname: '/item/[id]', params: { id: 'new', tripId: id, name: query.trim() } })}
+        />
+      )}
+      {q.length > 0 && !exact && (
         <List.Item
           title={`Add “${query.trim()}” just for this trip`}
+          description="Not saved to your library"
           left={(props) => <List.Icon {...props} icon="plus" />}
           onPress={() => {
             updateTrip(id, (t) => addOneOff(t, query.trim()));

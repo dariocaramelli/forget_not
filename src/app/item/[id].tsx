@@ -12,20 +12,22 @@ import { confirm } from '@/lib/confirm';
 import { useUnsavedChanges } from '@/lib/useUnsavedChanges';
 import { newId } from '@/model/id';
 import { blankItem, deleteItem, groupsContainingItem, saveItem } from '@/model/library';
+import { addItemToTrip } from '@/model/trips';
 import type { Id, Item } from '@/model/types';
-import { useStore } from '@/store/store';
+import { getData, useStore } from '@/store/store';
 
 export default function ItemScreen() {
-  const { id: routeId, groupId } = useLocalSearchParams<{ id: string; groupId?: string }>();
+  const { id: routeId, groupId, tripId, name: initialName } = useLocalSearchParams<{ id: string; groupId?: string; tripId?: string; name?: string }>();
   const isNew = routeId === 'new';
   const theme = useTheme();
   const questions = useStore((s) => s.questions);
   const groups = useStore((s) => s.groups);
   const items = useStore((s) => s.items);
   const update = useStore((s) => s.update);
+  const updateTrip = useStore((s) => s.updateTrip);
   const stored = isNew ? undefined : items[routeId];
 
-  const [draft, setDraft] = useState<Item>(() => stored ?? blankItem(newId()));
+  const [draft, setDraft] = useState<Item>(() => stored ?? blankItem(newId(), initialName));
   const [memberOf, setMemberOf] = useState<Id[]>(() =>
     stored ? groupsContainingItem({ questions, groups, items }, stored.id).map((g) => g.id) : groupId ? [groupId] : [],
   );
@@ -44,6 +46,7 @@ export default function ItemScreen() {
 
   const save = () => {
     update((d) => saveItem(d, { ...draft, name: draft.name.trim(), prep: draft.prep.trim() }, memberOf));
+    if (tripId) updateTrip(tripId, (t) => addItemToTrip(t, getData(), draft.id));
     leave();
   };
 
