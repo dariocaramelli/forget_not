@@ -37,6 +37,8 @@ export interface Item {
   /** Job to do the night before, e.g. "charge" or "fill". Empty when there is none. */
   prep: string;
   toBuy: boolean;
+  /** Ticked on the To buy list; it stays listed until the ticked items are cleared. */
+  bought?: boolean;
   when: Rule;
   updatedAt: number;
 }

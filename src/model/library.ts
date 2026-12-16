@@ -133,6 +133,19 @@ export function saveItem<D extends Library>(data: D, item: Item, groupIds?: Id[]
   return { ...data, groups, items: { ...data.items, [item.id]: { ...item, updatedAt: now } } };
 }
 
+export function setBought<D extends Library>(data: D, itemId: Id, bought: boolean): D {
+  const item = data.items[itemId];
+  if (!item) return data;
+  return { ...data, items: { ...data.items, [itemId]: { ...item, bought, updatedAt: Date.now() } } };
+}
+
+/** Takes every ticked item off the To buy list. */
+export function clearBought<D extends Library>(data: D): D {
+  const now = Date.now();
+  const items = mapRecord(data.items, (i) => (i.bought ? { ...i, toBuy: false, bought: false, updatedAt: now } : i));
+  return { ...data, items };
+}
+
 export function deleteItem<D extends Library>(data: D, itemId: Id): D {
   const now = Date.now();
   const groups = mapRecord(data.groups, (g) =>

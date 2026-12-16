@@ -87,8 +87,8 @@ export default function ItemScreen() {
         <List.Item
           title="Need to buy or sort out"
           description="Shows up on the To buy tab"
-          onPress={() => set({ toBuy: !draft.toBuy })}
-          right={() => <Switch value={draft.toBuy} onValueChange={(toBuy) => set({ toBuy })} />}
+          onPress={() => set({ toBuy: !draft.toBuy, bought: false })}
+          right={() => <Switch value={draft.toBuy} onValueChange={(toBuy) => set({ toBuy, bought: false })} />}
           style={styles.switchRow}
         />
 

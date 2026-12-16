@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { exportGroup, exportTrip, mergeBundle, parseBundle } from './bundle';
 import {
+  clearBought,
   deleteGroup,
   deleteQuestion,
   generate,
@@ -9,6 +10,7 @@ import {
   saveGroup,
   saveItem,
   saveQuestion,
+  setBought,
   wouldCreateCycle,
 } from './library';
 import { ruleMatches } from './rules';
@@ -136,6 +138,16 @@ describe('library edits', () => {
   it('adds a new sub-group to its parent', () => {
     const data = saveGroup(seedData(), { ...seedData().groups[gid('sport')], id: 'new', name: 'Bouldering' }, gid('climbing'));
     expect(data.groups[gid('climbing')].groupIds).toContain('new');
+  });
+
+  it('keeps ticked To buy items until they are cleared', () => {
+    const toBuy = (d: Data) => Object.values(d.items).filter((i) => i.toBuy).map((i) => i.id);
+    const ticked = setBought(seedData(), iid('sand-pegs'), true);
+    expect(toBuy(ticked)).toContain(iid('sand-pegs'));
+    const cleared = clearBought(ticked);
+    expect(toBuy(cleared)).not.toContain(iid('sand-pegs'));
+    expect(toBuy(cleared)).toContain(iid('salt'));
+    expect(cleared.items[iid('sand-pegs')].bought).toBe(false);
   });
 });
 

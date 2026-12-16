@@ -114,6 +114,7 @@ function readItem(raw: { id: string }): Item {
     quantity: Math.max(1, num(i.quantity, 1)),
     prep: str(i.prep),
     toBuy: i.toBuy === true,
+    bought: i.bought === true,
     when: readRule(i.when),
     updatedAt: num(i.updatedAt),
   };
