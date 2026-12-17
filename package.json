@@ -42,7 +42,8 @@
     "web": "expo start --web",
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "eas": "pnpm_config_strict_dep_builds=false pnpm dlx eas-cli@latest"
   },
   "private": true
 }

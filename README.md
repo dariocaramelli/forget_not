@@ -37,14 +37,17 @@ To install it like any other app (no laptop needed), build an APK with Expo's bu
 This needs a free Expo account:
 
 ```bash
-pnpm dlx eas-cli login
-pnpm dlx eas-cli build:configure
-pnpm dlx eas-cli build --platform android --profile preview
+pnpm eas login
+pnpm eas build --platform android --profile preview
 ```
 
-When `build:configure` creates `eas.json`, set `"buildType": "apk"` under `build.preview.android`
-so you get an installable file rather than a Play Store bundle. The build finishes in the cloud and
-gives you a link to download the APK onto the phone.
+The `preview` profile in `eas.json` builds an installable APK rather than a Play Store bundle. The
+build finishes in the cloud and gives you a link to download the APK onto the phone. Open it on the
+phone and allow installs from the browser when Android asks. A newer build installs over the old one
+and keeps your data.
+
+`pnpm eas` runs the latest EAS CLI; it skips two install scripts of its dependencies that pnpm
+would otherwise stop on.
 
 ## Checks
 
